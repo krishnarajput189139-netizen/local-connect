@@ -49,7 +49,9 @@ export default function AboutPage() {
           {platformStats.map((stat) => (
             <div key={stat.label} className="text-center">
               <p className="text-2xl sm:text-3xl font-semibold tracking-tight font-mono">
-                {stat.decimals ? stat.value.toFixed(stat.decimals) : formatNumber(stat.value)}
+                {"decimals" in stat
+  ? stat.value.toFixed(stat.decimals)
+  : formatNumber(stat.value)}
                 {stat.suffix}
               </p>
               <p className="mt-1.5 text-sm text-muted-foreground">{stat.label}</p>
